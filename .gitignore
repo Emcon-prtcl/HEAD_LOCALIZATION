@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific
+.data/
+*.pth
+*.pt
+checkpoints/
+outputs/
+
+# UV
+uv.lock
+
+# OS
+.DS_Store
+Thumbs.db

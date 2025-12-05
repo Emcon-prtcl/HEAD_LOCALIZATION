@@ -1,0 +1,36 @@
+[project]
+name = "head-localization"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "gdown>=5.2.0",
+    "matplotlib>=3.10.7",
+    "notebook>=7.5.0",
+    "numpy>=2.3.5",
+    "opencv-python>=4.11.0.86",
+    "pillow>=12.0.0",
+    "scikit-learn>=1.7.2",
+    "scipy>=1.16.3",
+    "torch>=2.9.1",
+    "torcheval>=0.0.7",
+    "torchinfo>=1.8.0",
+    "torchvision>=0.24.1",
+    "tqdm>=4.67.1",
+]
+
+
+# On Windows, torch and torchvision are fetched from a custom index 
+# The custom index is referenced by the name "pytorch-cu126" in this config
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu126", marker = "sys_platform == 'win32'" },
+]
+torchvision = [
+  { index = "pytorch-cu126", marker = "sys_platform == 'win32'" },
+]
+
+# Defining the custom index "pytorch-cu126"
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
