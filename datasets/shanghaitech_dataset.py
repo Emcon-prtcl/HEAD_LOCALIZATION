@@ -25,7 +25,7 @@ class ShanghaiTechDataset(VisionDataset):
         super().__init__(root=root_dir, transform=transform, target_transform=target_transform, transforms=transforms)
         self.part = part
         self.split = split
-        self.root = Path(root_dir) / "ShanghaiTech"
+        self.root = Path(root_dir) / "ShanghaiTech_Crowd_Counting_Dataset"
         self.img_dir = self.root / f"part_{part}_final" / f"{split}_data" / "images"
         self.gt_dir  = self.root / f"part_{part}_final" / f"{split}_data" / "ground_truth"
         self.image_files = sorted([p for p in self.img_dir.iterdir() if p.suffix == ".jpg"])

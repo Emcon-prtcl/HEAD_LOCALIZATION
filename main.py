@@ -35,14 +35,14 @@ val_transforms = Compose([
 
 # Créer les datasets
 train_dataset = ShanghaiTechDataset(
-    root_dir=".data",
+    root_dir=".",
     part="A",
     split="train",
     transforms=train_transforms
 )
 
 test_dataset = ShanghaiTechDataset(
-    root_dir=".data",
+    root_dir=".",
     part="A",
     split="test",
     transforms=val_transforms
@@ -113,29 +113,4 @@ for i, preds in enumerate(filtered_preds):
     pred_count = len(preds)
     print(f"  Image {i}: {pred_count} prédits vs {gt_count} réels")
 
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-model = P2PNet(backbone='resnet50', pretrained=True, num_queries=500)
-model = model.to(device)
-
-print(f"Modèle créé avec {sum(p.numel() for p in model.parameters())} paramètres")
-
-# Tester avec un batch
-print("\n=== Test du modèle ===")
-images_batch, targets_batch = next(iter(train_loader))
-images_batch = images_batch.to(device)
-
-# Forward pass
-with torch.no_grad():
-    predictions = model(images_batch)
-    print(f"Predictions shape: {predictions.shape}")  # [8, 500, 3]
-    print(f"Predictions range: x=[{predictions[:,:,0].min():.3f}, {predictions[:,:,0].max():.3f}], "
-          f"y=[{predictions[:,:,1].min():.3f}, {predictions[:,:,1].max():.3f}], "
-          f"conf=[{predictions[:,:,2].min():.3f}, {predictions[:,:,2].max():.3f}]")
-
-# Prédiction avec filtrage
-filtered_preds = model.predict(images_batch, confidence_threshold=0.5)
-print(f"\nNombre de points détectés par image (conf > 0.5):")
-for i, preds in enumerate(filtered_preds):
-    gt_count = len(targets_batch[i])
-    pred_count = len(preds)
-    print(f"  Image {i}: {pred_count} prédits vs {gt_count} réels")
+print("\nPipeline de données et modèle P2PNet testés avec succès.")
