@@ -28,7 +28,7 @@ Ce projet utilise [UV](https://github.com/astral-sh/uv) pour la gestion des dép
 
 ```bash
 # Cloner le repository
-git clone https://github.com/votre-username/Head_localization.git
+git clone https://github.com/Emcon-prtcl/HEAD_LOCALIZATION.git
 cd Head_localization
 
 # Installer les dépendances
