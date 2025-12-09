@@ -1,0 +1,49 @@
+.
+├── data
+│   └── ShanghaiTech_Crowd_Counting_Dataset
+│       ├── part_A_final
+│       │   ├── test_data
+│       │   └── train_data
+│       └── part_B_final
+│           ├── test_data
+│           └── train_data
+├── datasets
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── shanghaitech_dataset.cpython-312.pyc
+│   │   └── transform.cpython-312.pyc
+│   ├── shanghaitech_dataset.py
+│   └── transform.py
+├── losses.py
+├── main.py
+├── models
+│   ├── __init__.py
+│   ├── p2pnet.py
+│   └── __pycache__
+│       ├── __init__.cpython-312.pyc
+│       └── p2pnet.cpython-312.pyc
+├── __pycache__
+│   └── utils.cpython-312.pyc
+├── pyproject.toml
+├── README.md
+├── ShanghaiTech_Crowd_Counting_Dataset
+│   ├── part_A_final
+│   │   ├── test_data
+│   │   │   ├── ground_truth
+│   │   │   └── images
+│   │   └── train_data
+│   │       ├── ground_truth
+│   │       └── images
+│   └── part_B_final
+│       ├── test_data
+│       │   ├── ground_truth
+│       │   └── images
+│       └── train_data
+│           ├── ground_truth
+│           └── images
+├── tree.txt
+├── utils.py
+└── uv.lock
+
+29 directories, 18 files
