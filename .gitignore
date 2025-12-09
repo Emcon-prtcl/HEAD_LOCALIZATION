@@ -19,7 +19,6 @@ env/
 *~
 
 # Project specific
-.data/
 *.pth
 *.pt
 checkpoints/
