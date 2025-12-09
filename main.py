@@ -35,14 +35,14 @@ val_transforms = Compose([
 
 # Créer les datasets
 train_dataset = ShanghaiTechDataset(
-    root_dir=".",
+    root_dir=".data/ShanghaiTech",
     part="A",
     split="train",
     transforms=train_transforms
 )
 
 test_dataset = ShanghaiTechDataset(
-    root_dir=".",
+    root_dir=".data/ShanghaiTech",
     part="A",
     split="test",
     transforms=val_transforms
