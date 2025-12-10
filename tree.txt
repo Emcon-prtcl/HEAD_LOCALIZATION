@@ -1,12 +1,17 @@
 .
 ├── data
-│   └── ShanghaiTech_Crowd_Counting_Dataset
-│       ├── part_A_final
-│       │   ├── test_data
-│       │   └── train_data
-│       └── part_B_final
-│           ├── test_data
-│           └── train_data
+│   ├── chat.jpg
+│   ├── DataAugmentation.py
+│   ├── __pycache__
+│   │   └── DataAugmentation.cpython-312.pyc
+│   ├── ShanghaiTech_Crowd_Counting_Dataset
+│   │   ├── part_A_final
+│   │   │   ├── test_data
+│   │   │   └── train_data
+│   │   └── part_B_final
+│   │       ├── test_data
+│   │       └── train_data
+│   └── testdata.py
 ├── datasets
 │   ├── __init__.py
 │   ├── __pycache__
@@ -27,23 +32,8 @@
 │   └── utils.cpython-312.pyc
 ├── pyproject.toml
 ├── README.md
-├── ShanghaiTech_Crowd_Counting_Dataset
-│   ├── part_A_final
-│   │   ├── test_data
-│   │   │   ├── ground_truth
-│   │   │   └── images
-│   │   └── train_data
-│   │       ├── ground_truth
-│   │       └── images
-│   └── part_B_final
-│       ├── test_data
-│       │   ├── ground_truth
-│       │   └── images
-│       └── train_data
-│           ├── ground_truth
-│           └── images
 ├── tree.txt
 ├── utils.py
 └── uv.lock
 
-29 directories, 18 files
+15 directories, 22 files
