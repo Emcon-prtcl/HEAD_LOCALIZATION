@@ -57,27 +57,6 @@ class RandomHorizontalFlip:
         return image, points
 
 
-class ToTensor:
-    """Convertit l'image PIL en tensor et normalise."""
-    def __init__(self, normalize=True):
-        self.normalize = normalize
-
-    def __call__(self, image, points):
-        # Convertir l'image en tensor [C, H, W] et normaliser [0, 1]
-        image = TF.to_tensor(image)
-        
-        if self.normalize:
-            # Normalisation ImageNet
-            image = TF.normalize(image, 
-                                mean=[0.485, 0.456, 0.406],
-                                std=[0.229, 0.224, 0.225])
-        
-        # Convertir points en tensor
-        points = torch.tensor(points, dtype=torch.float32)
-        
-        return image, points
-
-
 class RandomCrop:
     """Crop aléatoire de l'image avec ajustement des points."""
     def __init__(self, size):
@@ -234,4 +213,3 @@ class NormalizeImageOnly:
             points = torch.tensor(points, dtype=torch.float32)
         
         return image, points
-
