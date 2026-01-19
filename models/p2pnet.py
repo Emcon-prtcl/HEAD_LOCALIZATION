@@ -26,12 +26,12 @@ class P2PNet(nn.Module):
         
         # 1. Charger le backbone pré-entraîné
         if backbone == 'resnet50':
-            resnet = models.resnet50(pretrained=pretrained)
+            resnet = models.resnet50(weights=models.ResNet50_Weights.IMAGENET1K_V1 if pretrained else None)
             # Retirer les couches FC et pooling
             self.backbone = nn.Sequential(*list(resnet.children())[:-2])
             feature_dim = 2048  # Dimension de sortie de ResNet50
         elif backbone == 'vgg16':
-            vgg = models.vgg16(pretrained=pretrained)
+            vgg = models.vgg16(weights=models.VGG16_Weights.IMAGENET1K_V1 if pretrained else None)
             self.backbone = vgg.features
             feature_dim = 512  # Dimension de sortie de VGG16
         else:
@@ -60,7 +60,7 @@ class P2PNet(nn.Module):
             
         Returns:
             pred_points: Tensor de forme [batch_size, num_queries, 3]
-                         où 3 = (x, y, confidence)
+                    où 3 = (x, y, confidence)
         """
         batch_size = images.size(0)
         
@@ -69,26 +69,36 @@ class P2PNet(nn.Module):
         
         # 2. Projection des features
         features = self.feature_projection(features)  # [B, 256, H', W']
+        B, C, H, W = features.shape
         
-        # 3. Global Average Pooling pour obtenir un vecteur par image
-        features = F.adaptive_avg_pool2d(features, (1, 1))  # [B, 256, 1, 1]
-        features = features.flatten(1)  # [B, 256]
+        # 3. Aplatir les features spatiales : [B, 256, H, W] -> [B, H*W, 256]
+        features_flat = features.permute(0, 2, 3, 1).contiguous()  # [B, H, W, 256]
+        features_flat = features_flat.view(B, H * W, 256)  # [B, H*W, 256]
         
-        # 4. Combiner avec les query embeddings
+        # 4. Obtenir les embeddings de queries
         queries = self.query_embed.weight.unsqueeze(0).repeat(batch_size, 1, 1)  # [B, num_queries, 256]
         
-        # 5. Combiner features et queries (broadcasting)
-        combined = features.unsqueeze(1) + queries  # [B, num_queries, 256]
+        # 5. Attention simple : pour chaque query, créer une combinaison pondérée des features spatiales
+        # scores : [B, num_queries, H*W]
+        scores = torch.bmm(queries, features_flat.transpose(1, 2))  # [B, num_queries, H*W]
+        scores = scores / (256 ** 0.5)  # Normalisation par sqrt(d)
+        attention = F.softmax(scores, dim=2)  # [B, num_queries, H*W]
         
-        # 6. Prédire les coordonnées pour chaque query
+        # 6. Appliquer l'attention aux features spatiales
+        # context : [B, num_queries, 256]
+        context = torch.bmm(attention, features_flat)  # [B, num_queries, 256]
+        
+        # 7. Combiner queries et context
+        combined = queries + context  # [B, num_queries, 256]
+        
+        # 8. Prédire les coordonnées pour chaque query
         predictions = self.regression_head(combined)  # [B, num_queries, 3]
         
-        # 7. Normaliser les coordonnées x, y avec sigmoid (entre 0 et 1)
-        # et la confidence avec sigmoid aussi
+        # 9. Normaliser : sigmoid pour les coords (0..1) et confidence
         pred_coords = torch.sigmoid(predictions[:, :, :2])  # [B, num_queries, 2]
         pred_confidence = torch.sigmoid(predictions[:, :, 2:3])  # [B, num_queries, 1]
         
-        # Concaténer
+        # 10. Concaténer
         pred_points = torch.cat([pred_coords, pred_confidence], dim=-1)  # [B, num_queries, 3]
         
         return pred_points
@@ -129,7 +139,7 @@ class P2PNetSimple(nn.Module):
         
         # Backbone
         if backbone == 'resnet50':
-            resnet = models.resnet50(pretrained=pretrained)
+            resnet = models.resnet50(weights=models.ResNet50_Weights.IMAGENET1K_V1 if pretrained else None)
             self.backbone = nn.Sequential(*list(resnet.children())[:-2])
             feature_dim = 2048
         else:
@@ -151,6 +161,6 @@ class P2PNetSimple(nn.Module):
         
         # Normaliser
         pred_coords = torch.sigmoid(predictions[:, :, :2])
-        pred_confidence = torch.sigmoid(predictions[:, :, 2:3])
+        pred_confidence = predictions[:, :, 2:3]
         
         return torch.cat([pred_coords, pred_confidence], dim=-1)
